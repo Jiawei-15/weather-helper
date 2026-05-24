@@ -193,6 +193,7 @@ p {
 
 .search-panel button,
 .city-chips button,
+.location-button,
 .recent-search-list button,
 .recent-searches-header button {
   transition:
@@ -225,6 +226,74 @@ p {
 .recent-search-list button:disabled {
   cursor: not-allowed;
   opacity: 0.58;
+}
+
+.search-options {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.location-button {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.78);
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(20, 32, 50, 0.055);
+}
+
+.location-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(23, 105, 224, 0.24);
+  color: var(--blue);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.location-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.date-range-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.date-range-fields label,
+.saved-edit-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 720;
+}
+
+.date-range-fields span,
+.saved-edit-form span {
+  padding-left: 2px;
+}
+
+.date-range-fields input,
+.saved-edit-form input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  outline: 0;
+  padding: 0 12px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.date-range-fields input:focus,
+.saved-edit-form input:focus {
+  border-color: rgba(23, 105, 224, 0.34);
+  box-shadow: 0 0 0 4px rgba(23, 105, 224, 0.09);
 }
 
 .city-chips {
@@ -650,6 +719,188 @@ p {
   color: var(--muted-light);
 }
 
+.saved-section {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-panel);
+  background: rgba(255, 255, 255, 0.52);
+  box-shadow: 0 18px 54px rgba(20, 32, 50, 0.06);
+  backdrop-filter: blur(18px);
+}
+
+.saved-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.saved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.saved-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.saved-actions button,
+.saved-actions a,
+.saved-record button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 680;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.saved-actions button,
+.saved-actions a {
+  padding: 0 14px;
+}
+
+.saved-record button {
+  padding: 0 13px;
+}
+
+.saved-actions button:hover:not(:disabled),
+.saved-actions a:hover,
+.saved-record button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(23, 105, 224, 0.26);
+  color: var(--blue);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.saved-actions button:disabled,
+.saved-record button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.saved-status {
+  margin: 0 0 16px;
+}
+
+.success-message {
+  padding: 13px 15px;
+  border: 1px solid rgba(29, 138, 114, 0.18);
+  border-radius: 18px;
+  color: var(--green);
+  background: rgba(232, 247, 242, 0.82);
+  font-weight: 650;
+}
+
+.saved-records {
+  display: grid;
+  gap: 12px;
+}
+
+.saved-empty {
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 20px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.saved-record {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(320px, 1.5fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.64);
+}
+
+.saved-record h3 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.saved-record p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.saved-record dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.saved-record dt {
+  margin-bottom: 4px;
+  color: var(--muted-light);
+  font-size: 0.78rem;
+}
+
+.saved-record dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 680;
+}
+
+.saved-edit-form {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(140px, 0.7fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.saved-edit-actions {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.saved-edit-actions button {
+  min-width: 76px;
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  justify-content: space-between;
+  margin-top: 34px;
+  padding: 22px 4px 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.app-footer strong {
+  color: var(--ink);
+}
+
+.app-footer span {
+  max-width: 760px;
+}
+
 @media (max-width: 960px) {
   .app-shell {
     width: calc(100% - 30px);
@@ -684,6 +935,33 @@ p {
 
   .forecast-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .saved-heading,
+  .saved-record {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-heading {
+    align-items: flex-start;
+  }
+
+  .saved-actions {
+    justify-content: flex-start;
+  }
+
+  .saved-record dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .saved-edit-form {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .saved-edit-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
   }
 }
 
@@ -722,6 +1000,15 @@ p {
   }
 
   .search-stack {
+    width: 100%;
+  }
+
+  .search-options,
+  .date-range-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .location-button {
     width: 100%;
   }
 
@@ -871,6 +1158,37 @@ p {
 
   .planning-section {
     overflow: hidden;
+  }
+
+  .saved-section {
+    padding: 18px;
+    border-radius: 28px;
+  }
+
+  .saved-record {
+    padding: 14px;
+  }
+
+  .saved-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .saved-actions button,
+  .saved-actions a {
+    padding: 0 10px;
+    font-size: 0.88rem;
+  }
+
+  .saved-edit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-edit-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
 
   .section-heading {

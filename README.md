@@ -1,140 +1,30 @@
 # Weather Helper
 
-Weather Helper is a React + Vite web app that helps users check live weather conditions and make simple travel decisions before going out.
+Weather Helper is a minimal full-stack travel weather assistant. The React frontend searches live weather by city or current location, turns conditions into practical travel guidance, and saves weather results with an optional date range to a Node + Express + SQLite backend.
 
-Instead of only displaying temperature and forecast data, the app converts live weather information into a practical travel suggestion, a travel readiness score, warnings, and a short preparation checklist.
+## Completed Assessments
 
-The goal of this project is to make weather data more useful for daily decisions such as walking to school, commuting, planning a short trip, or deciding what to bring before leaving home.
-
----
-
-## Project Overview
-
-Most weather apps show raw information such as temperature, wind speed, humidity, and forecast. That information is useful, but users still need to interpret what it means for their actual plans.
-
-Weather Helper tries to solve that small problem by answering a more practical question:
-
-> Is the weather okay for travel, and what should I prepare?
-
-The app searches for a city, fetches live weather data, and then uses a simple rule-based system to generate:
-
-- current weather summary
-- travel suggestion
-- travel readiness score
-- weather warnings
-- preparation checklist
-- four-day forecast
-- recent search history
-
-This makes the app closer to a daily travel assistant than a basic weather dashboard.
-
----
+- **Tech Assessment #1 Frontend**: React + Vite weather app with city search, current-location weather, live weather display, 5-day forecast, travel advice, readiness score, loading/error handling, and responsive UI.
+- **Tech Assessment #2 Backend**: Express + SQLite API with CRUD routes, validation, CORS, persisted weather request records, update/delete support, and JSON/CSV exports.
 
 ## Features
 
-### Live City Search
-
-Users can search for a city and get current weather data using the Open-Meteo APIs.
-
-The app first converts the city name into geographic coordinates, then uses those coordinates to fetch current weather and forecast data.
-
-### Current Weather Panel
-
-The current weather section shows:
-
-- city and country
-- current temperature
-- weather condition
-- feels-like temperature
-- humidity
-- wind speed
-- visibility
-- UV index
-
-This gives the user a quick overview of the current outdoor conditions.
-
-### Travel Suggestion
-
-The app generates a short travel suggestion based on weather factors such as:
-
-- rain
-- drizzle
-- snow
-- strong wind
-- cold temperature
-- high temperature
-- high UV index
-
-For example, if the weather is rainy and windy, the app may suggest using waterproof clothing instead of relying only on an umbrella.
-
-This part is meant to translate raw weather data into human-friendly advice.
-
-### Travel Readiness Score
-
-The app includes a travel readiness score from 0 to 100.
-
-The score starts from 100 and subtracts points based on weather risk factors. For example:
-
-- very cold temperature lowers the score
-- strong wind lowers the score
-- rain or drizzle lowers the score
-- high UV index lowers the score
-- fog, snow, or thunderstorm conditions lower the score
-
-The final score is then mapped to a readable status such as:
-
-- Excellent
-- Good
-- Manageable
-- Risky
-
-This gives users a fast way to understand how comfortable or inconvenient travel may be.
-
-### Warnings and Checklist
-
-Based on the weather data, the app also produces warnings and a checklist.
-
-Examples of warnings:
-
-- Cold weather. Dress warmer than usual.
-- Rain is expected. Outdoor plans need a backup.
-- High UV level. Skin and eye protection recommended.
-- Strong wind may affect walking, driving, or outdoor plans.
-
-Examples of checklist items:
-
-- Warm jacket
-- Umbrella
-- Waterproof shoes
-- Sunscreen
-- Sunglasses
-- Water bottle
-
-The checklist helps users prepare before going outside.
-
-### Four-Day Forecast
-
-The app displays a compact four-day forecast, including:
-
-- day
-- weather icon
-- weather condition
-- high temperature
-- low temperature
-
-This helps users quickly compare the next few days instead of only checking the current weather.
-
-### Recent Searches
-
-The app stores recent city searches using `localStorage`.
-
-This means users can refresh the page and still see their recent searches in the same browser.
-
-No database is required for this feature because the data is only stored locally on the user's device.
-
----
+- Search weather by city with Open-Meteo data.
+- Use browser geolocation to load current-location weather.
+- View current weather, humidity, wind, UV index, and a 5-day forecast.
+- Show clear error messages for failed city search, denied geolocation, unsupported geolocation, and failed API requests.
+- Get a travel suggestion and readiness checklist.
+- Save successful weather searches to a backend SQLite database with optional start and end dates.
+- View saved weather records.
+- Edit saved record location, start date, and end date.
+- Delete saved records.
+- Export saved records as JSON or CSV.
+- Recent browser searches with `localStorage`.
+- Responsive Apple-inspired UI.
 
 ## Tech Stack
+
+### Frontend
 
 - React
 - Vite
@@ -142,271 +32,334 @@ No database is required for this feature because the data is only stored locally
 - CSS
 - Open-Meteo Geocoding API
 - Open-Meteo Forecast API
-- Browser localStorage
 
----
+### Backend
 
-## APIs Used
-
-This project uses Open-Meteo APIs.
-
-### Open-Meteo Geocoding API
-
-Used to convert a city name into latitude and longitude.
-
-Example purpose:
-
-```txt
-Toronto -> latitude / longitude
-```
-
-### Open-Meteo Forecast API
-
-Used to fetch current weather and daily forecast data based on geographic coordinates.
-
-The app uses data such as:
-
-- current temperature
-- apparent temperature
-- humidity
-- wind speed
-- weather code
-- daily weather code
-- daily high and low temperature
-- UV index
-
----
-
-## How the App Works
-
-The main flow is:
-
-```txt
-User enters a city
-        ↓
-App calls Geocoding API
-        ↓
-City is converted into latitude and longitude
-        ↓
-App calls Forecast API
-        ↓
-Weather data is normalized
-        ↓
-Travel advice and readiness score are generated
-        ↓
-React renders the result
-```
-
-The project separates responsibilities into different files:
-
-- `weatherService.js` handles API calls and weather data formatting
-- `travelAdvisor.js` handles travel advice and readiness logic
-- React components handle UI rendering
-- `App.jsx` manages state and connects the app together
-
----
+- Node.js
+- Express
+- SQLite via Node's built-in `node:sqlite` module
+- CORS
+- dotenv
 
 ## Project Structure
 
 ```txt
-src/
-  components/
-    ForecastSection.jsx
-    ReadinessCard.jsx
-    RecentSearches.jsx
-    SearchPanel.jsx
-    TravelAdvice.jsx
-    WeatherCard.jsx
+weather-helper/
+  src/
+    components/
+      ForecastSection.jsx
+      ReadinessCard.jsx
+      RecentSearches.jsx
+      SavedWeatherRequests.jsx
+      SearchPanel.jsx
+      TravelAdvice.jsx
+      WeatherCard.jsx
+    services/
+      savedWeatherService.js
+      weatherService.js
+    utils/
+      travelAdvisor.js
+    App.jsx
+    App.css
+    main.jsx
 
-  services/
-    weatherService.js
+  server/
+    server.js
+    package.json
+    .env.example
 
-  utils/
-    travelAdvisor.js
-
-  App.jsx
-  App.css
-  index.css
-  main.jsx
+  .env.example
+  README.md
 ```
 
----
+## Environment Variables
 
-## Main Files
+Frontend `.env`:
 
-### `src/App.jsx`
+```env
+VITE_API_BASE_URL=http://localhost:5000
+```
 
-This is the main application component.
+Backend `server/.env`:
 
-It manages:
+```env
+PORT=5000
+CLIENT_ORIGIN=http://localhost:5173
+DATABASE_PATH=./data/weather.sqlite
+```
 
-- search input
-- weather data state
-- loading state
-- error messages
-- recent searches
-- city search actions
+## How to Run the Frontend
 
-It connects the API service, travel logic, and UI components.
-
-### `src/services/weatherService.js`
-
-This file handles weather-related API work.
-
-It:
-
-- searches for a city using the Open-Meteo Geocoding API
-- fetches weather data from the Open-Meteo Forecast API
-- converts weather codes into readable conditions and icons
-- formats forecast data
-- returns normalized weather data for the UI
-
-### `src/utils/travelAdvisor.js`
-
-This file contains the app's travel decision logic.
-
-It includes:
-
-- `buildTravelAdvice(weather)`
-- `buildTravelReadiness(weather)`
-
-These functions convert raw weather data into practical user-facing advice.
-
-### `src/components/`
-
-The component folder contains reusable UI parts, including:
-
-- search panel
-- current weather card
-- travel suggestion card
-- readiness card
-- forecast section
-- recent searches
-
-This keeps the UI easier to maintain and separates rendering from data logic.
-
----
-
-## Running Locally
-
-Install dependencies:
+Install frontend dependencies:
 
 ```bash
 npm install
 ```
 
-Start the development server:
+Start the Vite dev server:
 
 ```bash
 npm run dev
 ```
 
-On Windows, if PowerShell blocks npm scripts, use:
+On Windows PowerShell, use:
 
 ```bash
 npm.cmd run dev
 ```
 
-Build the production version:
+## How to Run the Backend
+
+Open a second terminal:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+On Windows PowerShell, use:
+
+```bash
+cd server
+npm.cmd install
+npm.cmd run dev
+```
+
+The API runs on:
+
+```txt
+http://localhost:5000
+```
+
+## Local Full-Stack Run Order
+
+1. Start the backend:
+
+```bash
+cd server
+npm run dev
+```
+
+2. Start the frontend in another terminal:
+
+```bash
+npm run dev
+```
+
+3. Open the Vite URL, usually:
+
+```txt
+http://localhost:5173
+```
+
+When a user searches for weather by city or current location, the frontend also sends the normalized weather result to the backend and saves it in SQLite. If the optional date range is empty, the saved record uses today as `start_date` and `null` as `end_date`.
+
+## API Endpoints
+
+Base URL:
+
+```txt
+http://localhost:5000
+```
+
+### Health Check
+
+```http
+GET /api/health
+```
+
+### Create Weather Request
+
+```http
+POST /api/weather-requests
+```
+
+Example body:
+
+```json
+{
+  "location": "Toronto, Canada",
+  "start_date": "2026-05-24",
+  "end_date": null,
+  "temperature": 21,
+  "condition": "Clear sky",
+  "humidity": 64,
+  "wind_speed": 12,
+  "source": "Open-Meteo"
+}
+```
+
+Validation:
+
+- `location` must not be empty.
+- `start_date` and `end_date` must be valid `YYYY-MM-DD` dates if provided.
+- `end_date` cannot be earlier than `start_date`.
+
+### Get All Weather Requests
+
+```http
+GET /api/weather-requests
+```
+
+### Get One Weather Request
+
+```http
+GET /api/weather-requests/:id
+```
+
+Returns `404` if the record does not exist.
+
+### Update Weather Request
+
+```http
+PUT /api/weather-requests/:id
+```
+
+Accepts the same fields as create. The frontend uses this route to edit saved record `location`, `start_date`, and `end_date`. Returns `404` if the record does not exist and `400` for invalid input.
+
+### Delete Weather Request
+
+```http
+DELETE /api/weather-requests/:id
+```
+
+Returns `204` on success and `404` if the record does not exist.
+
+## Export Functionality
+
+Saved weather records can be exported from the frontend using the buttons in the **Saved Weather Requests** section.
+
+Direct export endpoints:
+
+```http
+GET /api/weather-requests/export/json
+GET /api/weather-requests/export/csv
+```
+
+The JSON export returns all saved records as JSON.
+
+The CSV export returns a downloadable CSV file with:
+
+- id
+- location
+- start_date
+- end_date
+- temperature
+- condition
+- humidity
+- wind_speed
+- source
+- created_at
+
+## Database
+
+The backend creates a SQLite database file at:
+
+```txt
+server/data/weather.sqlite
+```
+
+The table is created automatically:
+
+```sql
+weather_requests (
+  id,
+  location,
+  start_date,
+  end_date,
+  temperature,
+  condition,
+  humidity,
+  wind_speed,
+  source,
+  created_at
+)
+```
+
+Runtime database files are ignored by git.
+
+## Deployment Notes
+
+### Frontend on Vercel
+
+Deploy the root Vite app to Vercel.
+
+Set this Vercel environment variable:
+
+```env
+VITE_API_BASE_URL=https://your-render-backend-url.onrender.com
+```
+
+Build command:
 
 ```bash
 npm run build
 ```
 
-Or on Windows:
-
-```bash
-npm.cmd run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
-
----
-
-## Testing on a Phone Locally
-
-To test the app on a phone connected to the same Wi-Fi network, run:
-
-```bash
-npm.cmd run dev -- --host
-```
-
-Vite will show a network URL such as:
+Output directory:
 
 ```txt
-http://192.168.x.x:5173
+dist
 ```
 
-Open that URL in the phone browser.
+### Backend on Render
 
-This is only for local testing. For real sharing, the app should be deployed to a public hosting platform such as Vercel or Netlify.
+Deploy the `server` folder to Render as a Web Service.
 
----
+Use Node 22 or newer because this backend uses Node's built-in SQLite module.
 
-## Build Status
+Set these Render environment variables:
 
-The project has been checked with:
+```env
+PORT=5000
+CLIENT_ORIGIN=https://your-vercel-frontend-url.vercel.app
+DATABASE_PATH=./data/weather.sqlite
+```
+
+Build command:
+
+```bash
+npm install
+```
+
+Start command:
+
+```bash
+npm start
+```
+
+For persistent production data on Render, attach a persistent disk and set `DATABASE_PATH` to a path on that disk.
+
+## Demo Video Checklist
+
+- Show the frontend loading.
+- Search for a city.
+- Use the **Use My Location** button.
+- Explain the current weather panel.
+- Explain travel readiness and checklist.
+- Show the 5-day forecast.
+- Show the saved weather request appearing in **Saved Weather Requests**.
+- Edit a saved record's location or date range.
+- Delete a saved record.
+- Click JSON export.
+- Click CSV export.
+- Briefly show the backend API route or database persistence.
+- Mention frontend deployment on Vercel and backend deployment on Render.
+
+## Quality Checks
+
+Run before submitting:
 
 ```bash
 npm.cmd run lint
 npm.cmd run build
 ```
 
-Both should pass before deployment.
+Backend local smoke test:
 
----
-
-## Why This Project Does Not Use a Database
-
-This project does not currently need a database.
-
-Weather data comes from the Open-Meteo API, and recent searches are stored locally in the browser using `localStorage`.
-
-A database would only be necessary if the app added features such as:
-
-- user accounts
-- saved favorite cities across devices
-- personal weather preferences
-- shared travel plans
-- backend analytics
-- long-term search history
-
-For the current project scope, using API data plus localStorage is simpler and more appropriate.
-
----
-
-## Future Improvements
-
-Possible future improvements include:
-
-- adding user-selected favorite cities
-- supporting geolocation-based weather
-- adding hourly forecast
-- improving severe weather warnings
-- adding clothing recommendations
-- saving preferences across devices with a backend
-- adding unit switching between Celsius and Fahrenheit
-- adding dark mode
-- deploying the app publicly with Vercel or Netlify
-- improving accessibility and keyboard navigation
-
----
-
-## What I Learned
-
-This project helped me practice:
-
-- building a React application with Vite
-- organizing components, services, and utility logic
-- working with external APIs
-- handling loading and error states
-- using browser localStorage
-- designing responsive layouts
-- converting raw API data into user-friendly information
-- preparing a project for deployment
-
-The most important part of the project was not just showing weather data, but building a small decision layer on top of it. The travel readiness score and checklist make the app more practical than a basic weather display.
+```bash
+cd server
+npm.cmd install
+npm.cmd start
+```

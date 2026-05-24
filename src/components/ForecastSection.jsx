@@ -4,7 +4,7 @@ export function ForecastSection({ forecast }) {
             <div className="section-header">
                 <div>
                     <p className="small-label">Forecast</p>
-                    <h2>4-day outlook</h2>
+                    <h2>5-day outlook</h2>
                 </div>
             </div>
 

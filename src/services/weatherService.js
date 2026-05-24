@@ -37,7 +37,7 @@ function getWeatherDescription(code) {
 function formatForecast(weatherData) {
     const daily = weatherData.daily
 
-    return daily.time.slice(0, 4).map((date, index) => {
+    return daily.time.slice(0, 5).map((date, index) => {
         const description = getWeatherDescription(daily.weather_code[index])
 
         return {
@@ -53,6 +53,51 @@ function formatForecast(weatherData) {
             low: Math.round(daily.temperature_2m_min[index]),
         }
     })
+}
+
+function buildForecastUrl(latitude, longitude) {
+    return (
+        `${FORECAST_BASE_URL}?latitude=${latitude}` +
+        `&longitude=${longitude}` +
+        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max' +
+        '&forecast_days=5' +
+        '&timezone=auto'
+    )
+}
+
+async function fetchForecast(latitude, longitude) {
+    const forecastResponse = await fetch(buildForecastUrl(latitude, longitude))
+
+    if (!forecastResponse.ok) {
+        throw new Error('Could not load weather data.')
+    }
+
+    return forecastResponse.json()
+}
+
+function formatWeather(location, forecastData) {
+    const current = forecastData.current
+    const description = getWeatherDescription(current.weather_code)
+
+    const weather = {
+        city: location.city,
+        country: location.country,
+        temperature: Math.round(current.temperature_2m),
+        condition: description.condition,
+        icon: description.icon,
+        feelsLike: Math.round(current.apparent_temperature),
+        humidity: current.relative_humidity_2m,
+        windSpeed: Math.round(current.wind_speed_10m),
+        visibility: 'N/A',
+        uvIndex: Math.round(forecastData.daily.uv_index_max[0]),
+        forecast: formatForecast(forecastData),
+    }
+
+    return {
+        ...weather,
+        advice: buildTravelAdvice(weather),
+    }
 }
 
 export async function fetchWeatherByCity(cityName) {
@@ -79,40 +124,23 @@ export async function fetchWeatherByCity(cityName) {
     }
 
     const location = geoData.results[0]
+    const forecastData = await fetchForecast(location.latitude, location.longitude)
 
-    const forecastUrl =
-        `${FORECAST_BASE_URL}?latitude=${location.latitude}` +
-        `&longitude=${location.longitude}` +
-        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max' +
-        '&timezone=auto'
-
-    const forecastResponse = await fetch(forecastUrl)
-
-    if (!forecastResponse.ok) {
-        throw new Error('Could not load weather data.')
-    }
-
-    const forecastData = await forecastResponse.json()
-    const current = forecastData.current
-    const description = getWeatherDescription(current.weather_code)
-
-    const weather = {
+    return formatWeather({
         city: location.name,
         country: location.country,
-        temperature: Math.round(current.temperature_2m),
-        condition: description.condition,
-        icon: description.icon,
-        feelsLike: Math.round(current.apparent_temperature),
-        humidity: current.relative_humidity_2m,
-        windSpeed: Math.round(current.wind_speed_10m),
-        visibility: 'N/A',
-        uvIndex: Math.round(forecastData.daily.uv_index_max[0]),
-        forecast: formatForecast(forecastData),
+    }, forecastData)
+}
+
+export async function fetchWeatherByCoordinates(latitude, longitude) {
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        throw new Error('Could not read your current location.')
     }
 
-    return {
-        ...weather,
-        advice: buildTravelAdvice(weather),
-    }
+    const forecastData = await fetchForecast(latitude, longitude)
+
+    return formatWeather({
+        city: 'Current Location',
+        country: 'GPS',
+    }, forecastData)
 }
